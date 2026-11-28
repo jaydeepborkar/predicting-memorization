@@ -133,3 +133,5 @@ python src/scaling_laws.py --runs runs.csv --budget 1% --out scaling_laws.json
 
 *Coming soon.*
 
+
+**AI usage statement:** We used Claude Opus 5.5 to generate code for our experiments.

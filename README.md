@@ -76,6 +76,29 @@ python src/recall_at_k.py --train_features $R1/features.csv --train_base_reprodu
     --out $R2/recall_at_k.json
 ```
 
+## Learning categories
+
+```bash
+python src/learnability.py --features $RUN/features.csv \
+    --base_reproduced $RUN/base_reproduced.npy --out $RUN/learnability.csv
+```
+
+## Transfer across domains, models, and sizes
+
+Make a manifest with one row per run (`tag,features,base_reproduced`, with `base_reproduced` left empty as in the paper), then:
+
+```bash
+python src/transfer.py --manifest manifest.csv --out_dir results/transfer
+```
+
+## Scaling laws
+
+Make a manifest with one row per run (`dataset,params,seed,metrics_json,recall_json`), then:
+
+```bash
+python src/scaling_laws.py --manifest scaling_manifest.csv --budget 1% --out scaling_laws.json
+```
+
 ## Citation
 
 *Coming soon.*

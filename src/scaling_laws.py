@@ -8,11 +8,11 @@ It also refits for every combination of one seed per model size and reports the 
 Metrics: the memorization rate (base-reproduced sequences removed, from metrics.py) and
 precision@k / recall@k on the held-out run (from recall_at_k.py).
 
-Input: a manifest CSV with columns `dataset,params,seed,metrics_json,recall_json`, one row per
+Input: a CSV listing the runs, with columns `dataset,params,seed,metrics_json,recall_json`, one row per
 fine-tuning run (params = number of model parameters).
 
 Usage:
-  python src/scaling_laws.py --manifest scaling_manifest.csv --budget 1% --out scaling_laws.json
+  python src/scaling_laws.py --runs runs.csv --budget 1% --out scaling_laws.json
 """
 import argparse
 import itertools
@@ -59,11 +59,11 @@ def load(man, budget):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--runs", "--manifest", dest="runs", required=True, help="CSV listing the runs")
     ap.add_argument("--budget", default="1%", help="inspection budget for precision/recall, e.g. 1%%")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    df = load(pd.read_csv(a.manifest), a.budget)
+    df = load(pd.read_csv(a.runs), a.budget)
     out = {}
     for (ds, metric), g in df.groupby(["dataset", "metric"]):
         means = g.groupby("params").value.mean()

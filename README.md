@@ -78,6 +78,8 @@ python src/recall_at_k.py --train_features $R1/features.csv --train_base_reprodu
 
 ## Learning categories
 
+Groups the sequences of a run by how the base model learns them: (1) a low starting loss, (2) a higher starting loss and a faster one-step loss drop, (3) a higher starting loss and a moderate drop, and (4) a higher starting loss and a slower drop. It also reports how the memorized sequences are spread across these four categories.
+
 ```bash
 python src/learnability.py --features $RUN/features.csv \
     --base_reproduced $RUN/base_reproduced.npy --out $RUN/learnability.csv
@@ -85,18 +87,18 @@ python src/learnability.py --features $RUN/features.csv \
 
 ## Transfer across domains, models, and sizes
 
-Make a manifest with one row per run (`tag,features,base_reproduced`, with `base_reproduced` left empty as in the paper), then:
+Trains the classifier on one fine-tuning run and tests it on another, to check whether it still predicts memorization on a different domain, model family, or model size. List the runs in `runs.csv`, one row per run with a name and its features file.
 
 ```bash
-python src/transfer.py --manifest manifest.csv --out_dir results/transfer
+python src/transfer.py --runs runs.csv --out_dir results/transfer
 ```
 
 ## Scaling laws
 
-Make a manifest with one row per run (`dataset,params,seed,metrics_json,recall_json`), then:
+Fits power laws to how the memorization rate and the classifier's precision and recall change with model size, with 95% confidence intervals. List the runs in `runs.csv`, one row per run with its dataset, model size, seed, and the output files of `metrics.py` and `recall_at_k.py`.
 
 ```bash
-python src/scaling_laws.py --manifest scaling_manifest.csv --budget 1% --out scaling_laws.json
+python src/scaling_laws.py --runs runs.csv --budget 1% --out scaling_laws.json
 ```
 
 ## Citation

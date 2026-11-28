@@ -14,11 +14,11 @@ reproduces are also removed; the transfer results in the paper leave it empty. T
 where source and target are the same run, uses a 70/30 train/test split. Also reports recall@1%
 on each target run (duplicates kept).
 
-Input: a manifest CSV with columns `tag,features,base_reproduced` (base_reproduced may be
-empty), one row per run.
+Input: a CSV listing the runs, with columns `tag,features` and optionally `base_reproduced`,
+one row per run.
 
 Usage:
-  python src/transfer.py --manifest manifest.csv --out_dir results/transfer
+  python src/transfer.py --runs runs.csv --out_dir results/transfer
 """
 import argparse
 import os
@@ -67,15 +67,15 @@ def recall_at(s, y, budget):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--runs", "--manifest", dest="runs", required=True, help="CSV listing the runs")
     ap.add_argument("--out_dir", required=True)
     ap.add_argument("--seed", type=int, default=42)
     a = ap.parse_args()
     os.makedirs(a.out_dir, exist_ok=True)
 
-    man = pd.read_csv(a.manifest)
+    man = pd.read_csv(a.runs)
     tags = man.tag.tolist()
-    runs = {r.tag: load_run(r.features, r.base_reproduced, a.seed) for r in man.itertuples()}
+    runs = {r.tag: load_run(r.features, getattr(r, "base_reproduced", None), a.seed) for r in man.itertuples()}
     clfs = {t: fit(runs[t][2], a.seed) for t in tags}
 
     auc = pd.DataFrame(index=tags, columns=tags, dtype=float)

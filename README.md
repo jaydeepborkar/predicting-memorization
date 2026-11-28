@@ -1,6 +1,6 @@
 # Predicting Memorization Before Fine-Tuning Language Models
 
-We can predict which sequences a fine-tuned language model will memorize before training starts.
+We can predict which sequences a fine-tuned language model will memorize before training starts. Try it in our [demo](https://huggingface.co/spaces/jaydeepb/predicting_memorization).
 
 ## Setup
 
@@ -27,6 +27,8 @@ python src/finetune.py --dataset fineweb --base_model EleutherAI/pythia-1.4b \
 ```
 
 For Run 2, add `--data_path data/fineweb_run2/data.txt`.
+
+Our fine-tuned models (Pythia, Qwen, and Llama, Run 1 and Run 2) are on [Hugging Face](https://huggingface.co/collections/jaydeepb/predicting-memorization-fine-tuned-models-6ade8df126d7d158c7a917e3).
 
 ## Memorization evaluation
 

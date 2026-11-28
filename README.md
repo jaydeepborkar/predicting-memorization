@@ -93,6 +93,17 @@ python src/recall_at_k.py --train_features $R1/features.csv --train_base_reprodu
     --out $R2/recall_at_k.json
 ```
 
+### Trained classifiers
+
+[`classifiers/`](classifiers) has our 18 trained classifiers (3 base models × 6 domains), trained on Run 1. To score your own sequences, compute their features with the matching base model, then:
+
+```bash
+python classifiers/predict.py --classifier classifiers/qwen2.5-1.5b_the_stack.joblib \
+    --features $RUN/features.csv --out scores.csv
+```
+
+The classifiers were saved with scikit-learn 1.7.2. `python classifiers/train_classifiers.py` rebuilds them from `features/` in a few minutes.
+
 ## Learning categories
 
 Groups the sequences of a run by how the base model learns them: (1) a low starting loss, (2) a higher starting loss and a faster one-step loss drop, (3) a higher starting loss and a moderate drop, and (4) a higher starting loss and a slower drop. It also reports how the memorized sequences are spread across these four categories.

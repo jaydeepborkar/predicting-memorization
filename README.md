@@ -69,6 +69,8 @@ python src/merge_features.py --cpu_path $RUN/features_cpu.csv \
 
 ## Classifier training and evaluation
 
+Our features for Run 1 are on 🤗 [Hugging Face](https://huggingface.co/datasets/jaydeepb/predicting-memorization-features), so you can reproduce the ROC-AUC results on a CPU without fine-tuning. `validate_table1.py` there runs the check.
+
 Cross-validation ROC-AUC on one run:
 
 ```bash

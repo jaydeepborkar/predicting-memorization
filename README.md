@@ -17,14 +17,6 @@ pip install -r requirements.txt
 
 Each experiment uses two fine-tuning runs on disjoint data. Run 1 trains the classifier and Run 2 is used for held-out evaluation. `scripts/run_example.sh` runs all steps below.
 
-## Reproduce Table 1 on a CPU
-
-[`features/`](features) has the base-model features and memorization labels for Run 1 of all 3 models and 6 domains. This trains the classifier and reproduces the ROC-AUC results in Table 1 in a few minutes, with no GPU or fine-tuning:
-
-```bash
-python features/validate_table1.py
-```
-
 ## Data
 
 ```bash
@@ -73,6 +65,14 @@ python src/feature_extraction_gpu.py --training_data_path $RUN/dataset.npy \
     --base_model EleutherAI/pythia-1.4b --gpus 0 --output_path $RUN/features_gpu.csv
 python src/merge_features.py --cpu_path $RUN/features_cpu.csv \
     --gpu_path $RUN/features_gpu.csv --output_path $RUN/features.csv
+```
+
+### Reproduce Table 1
+
+You can reproduce the results in Table 1 of our paper on your CPU by using our already computed features in [`features/`](features):
+
+```bash
+python features/validate_table1.py
 ```
 
 ## Classifier training and evaluation

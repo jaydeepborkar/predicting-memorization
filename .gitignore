@@ -1,0 +1,7 @@
+data/
+checkpoints/
+__pycache__/
+*.pyc
+*.npy
+*.csv
+.ipynb_checkpoints/

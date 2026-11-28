@@ -1,0 +1,12 @@
+# Tested with Python 3.10.
+# Blackwell GPUs (B200, RTX PRO 6000) need a CUDA 12.8+ build of torch:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.6
+transformers>=4.46
+accelerate>=1.0
+datasets>=3.0
+scikit-learn==1.7.2
+pandas>=2.0
+numpy>=1.26
+datasketch>=1.6
+tqdm

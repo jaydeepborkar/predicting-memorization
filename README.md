@@ -17,6 +17,14 @@ pip install -r requirements.txt
 
 Each experiment uses two fine-tuning runs on disjoint data. Run 1 trains the classifier and Run 2 is used for held-out evaluation. `scripts/run_example.sh` runs all steps below.
 
+## Reproduce Table 1 on a CPU
+
+[`features/`](features) has the base-model features and memorization labels for Run 1 of all 3 models and 6 domains. This trains the classifier and reproduces the ROC-AUC results in Table 1 in a few minutes, with no GPU or fine-tuning:
+
+```bash
+python features/validate_table1.py
+```
+
 ## Data
 
 ```bash
@@ -68,12 +76,6 @@ python src/merge_features.py --cpu_path $RUN/features_cpu.csv \
 ```
 
 ## Classifier training and evaluation
-
-Our features for Run 1 are in [`features/`](features), so you can reproduce the ROC-AUC results on a CPU without fine-tuning:
-
-```bash
-python features/validate_table1.py
-```
 
 Cross-validation ROC-AUC on one run:
 

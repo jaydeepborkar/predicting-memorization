@@ -1,5 +1,10 @@
 # Predicting Memorization Before Fine-Tuning Language Models
 
+Jaydeep Borkar, Niloofar Mireshghallah, and David A. Smith 
+In Proceedings of The 20th Conference of the European Chapter of the Association for Computational Linguistics (EACL) 2027
+
+
+
 We can predict which sequences a fine-tuned language model will memorize before training starts.
 
 - Try it in our 🎬 [demo](https://huggingface.co/spaces/jaydeepb/predicting_memorization).
@@ -109,6 +114,3 @@ python src/scaling_laws.py --runs runs.csv --budget 1% --out scaling_laws.json
 
 *Coming soon.*
 
-## License
-
-MIT

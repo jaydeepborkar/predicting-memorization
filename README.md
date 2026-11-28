@@ -9,7 +9,11 @@ We can predict which sequences a fine-tuned language model will memorize before 
 
 - Try it in our 🎬 [demo](https://huggingface.co/spaces/jaydeepb/predicting_memorization).
 
-<div align="center"><img src="assets/recallk_pythia.png" width="420"/></div>
+<p align="center"><b>Gotta catch 'em all... before fine-tuning</b></p>
+<p align="center">
+  <img src="assets/recallk_pythia.png" height="230"/>
+  <img src="https://media1.tenor.com/m/GPY_xF7gVOoAAAAC/gotta-catch-em-all.gif" height="230"/>
+</p>
 
 ## Setup
 

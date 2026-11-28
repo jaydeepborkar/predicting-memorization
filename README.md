@@ -9,6 +9,8 @@ We can predict which sequences a fine-tuned language model will memorize before 
 
 - Try it in our 🎬 [demo](https://huggingface.co/spaces/jaydeepb/predicting_memorization).
 
+<div align="center"><img src="assets/recallk_pythia.png" width="420"/></div>
+
 ## Setup
 
 ```bash

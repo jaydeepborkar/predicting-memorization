@@ -1,6 +1,8 @@
 # Predicting Memorization Before Fine-Tuning Language Models
 
-We can predict which sequences a fine-tuned language model will memorize before training starts. Try it in our 🎬 [demo](https://huggingface.co/spaces/jaydeepb/predicting_memorization).
+We can predict which sequences a fine-tuned language model will memorize before training starts.
+
+- Try it in our 🎬 [demo](https://huggingface.co/spaces/jaydeepb/predicting_memorization).
 
 ## Setup
 

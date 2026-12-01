@@ -137,7 +137,17 @@ python src/scaling_laws.py --runs runs.csv --budget 1% --out scaling_laws.json
 
 ## Citation
 
-*Coming soon.*
+```bibtex
+@misc{borkar2026predictingmemorizationfinetuninglanguage,
+      title={Predicting Memorization Before Fine-Tuning Language Models}, 
+      author={Jaydeep Borkar and Niloofar Mireshghallah and David A. Smith},
+      year={2026},
+      eprint={2611.38437},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2611.38437}, 
+}
+```
 
 
 **AI usage statement:** We used Claude Opus 5.5 to generate code for our experiments, and we checked the code for correctness.

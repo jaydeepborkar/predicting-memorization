@@ -1,7 +1,7 @@
 # Predicting Memorization Before Fine-Tuning Language Models
 
 Jaydeep Borkar, Niloofar Mireshghallah, and David A. Smith.  
-In Proceedings of The 20th Conference of the European Chapter of the Association for Computational Linguistics (EACL) 2027
+In Proceedings of The 20th Conference of the European Chapter of the Association for Computational Linguistics (EACL) 2027. 
 https://arxiv.org/abs/2611.38437
 
 
